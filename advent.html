@@ -1,5 +1,9 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141C33">
 <title>25 Windows for Niclas</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pinyon+Script&display=swap">
 <style>
@@ -228,7 +232,10 @@ h1{font-family:var(--script); font-weight:400; font-size:clamp(52px,14vw,76px); 
 .realcoupon.fadein{animation:cfade 1.6s .6s ease both}@keyframes cfade{from{opacity:0;transform:translateY(10px) scale(.97)}}
 .realcoupon.center .rc-main{text-align:center;display:flex;flex-direction:column;justify-content:center}.realcoupon.center .rc-main h4{font-size:2.3em;margin:.1em 0}.realcoupon.center .rc-main p{font-size:1.25em;font-style:italic}
 @media (max-width:480px){.realcoupon{min-height:0}.realcoupon.center .rc-main h4{font-size:1.7em;white-space:normal;overflow-wrap:anywhere}.realcoupon.center .rc-main p{font-size:1.05em}.realcoupon .rc-num,.realcoupon > div:first-child{width:72px;min-width:72px}}
+html,body{overflow-x:hidden;max-width:100%}
+.stage{overflow:hidden}
 </style>
+</head><body>
 
 <canvas id="snow" aria-hidden="true"></canvas>
 <div class="wrap">
@@ -1051,3 +1058,5 @@ render();
   size(); addEventListener('resize',size);
   (function tick(){ x.clearRect(0,0,w,h); x.fillStyle='rgba(238,242,250,.8)'; f.forEach(p=>{ p.y+=p.s; p.o+=.01; p.x+=Math.sin(p.o)*.3; if(p.y>h){p.y=-4; p.x=Math.random()*w;} x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); }); requestAnimationFrame(tick); })(); })();
 </script>
+
+</body></html>
