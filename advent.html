@@ -1332,6 +1332,22 @@ render();
   const size=()=>{ w=c.width=innerWidth; h=c.height=innerHeight; f=Array.from({length:Math.round(w*h/9000)},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2+.6,s:Math.random()*.5+.2,o:Math.random()*Math.PI*2})); };
   size(); addEventListener('resize',size);
   (function tick(){ x.clearRect(0,0,w,h); x.fillStyle='rgba(238,242,250,.8)'; f.forEach(p=>{ p.y+=p.s; p.o+=.01; p.x+=Math.sin(p.o)*.3; if(p.y>h){p.y=-4; p.x=Math.random()*w;} x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); }); requestAnimationFrame(tick); })(); })();
+
+// stay fresh without a manual refresh: a new day, or a new version of this page, reloads it when nothing is open
+(()=>{ const day=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Stockholm'}), loadedDay=day();
+  let base=null, pending=false;
+  const sig=t=>{ let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0; return t.length+':'+h; };
+  const busy=()=>[...document.querySelectorAll('.veil,.fin,.gwin,.gwrap,.stage,.tv,.w22,.win2')].some(e=>!e.hidden)
+    || [...document.querySelectorAll('audio,video')].some(m=>!m.paused&&!m.ended);
+  const tryReload=()=>{ if(!pending) return; if(document.hidden||!busy()) location.reload(); };
+  async function check(){
+    if(day()!==loadedDay) pending=true;
+    try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); if(r.ok){ const v=sig(await r.text()); if(base===null) base=v; else if(v!==base) pending=true; } }catch(e){}
+    tryReload(); }
+  check(); setInterval(check,5*60*1000); setInterval(tryReload,15*1000);
+  document.addEventListener('visibilitychange',()=>{ if(!document.hidden) check(); });
+  addEventListener('pageshow',e=>{ if(e.persisted) check(); });
+  addEventListener('focus',check); })();
 </script>
 
 </body></html>
